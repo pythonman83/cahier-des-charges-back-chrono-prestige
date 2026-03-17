@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cahier des charges du projet Chrono Prestige — Application e-commerce de montres de luxe. Projet pédagogique pour valider la CCP2 du titre DWWM niveau 5 — MODE 83, Draguignan.">
+  <meta name="keywords" content="DWWM, CCP2, PHP, MySQL, Bootstrap, e-commerce, montres de luxe, formation numérique, MODE 83, Draguignan, développeur web">
+  <meta name="author" content="MODE 83 — Centre de Formation Numérique, Draguignan">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="canonical" href="https://mode83.fr/projets/chrono-prestige/cahier-des-charges.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Cahier des Charges — Chrono Prestige | DWWM CCP2 — MODE 83">
+  <meta property="og:description" content="Construisez une application e-commerce de montres de luxe de A à Z. Projet pédagogique CCP2, titre DWWM niveau 5.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="MODE 83 — Formation Numérique">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cahier des Charges — Chrono Prestige | MODE 83">
+  <meta name="twitter:description" content="Projet pédagogique CCP2 DWWM — Développez une application e-commerce complète en PHP/MySQL.">
+
+  
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
+
+
+  <!-- Bootstrap 5.3.0 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Cahier des Charges — Chrono Prestige",
+    "description": "Projet pédagogique pour la certification DWWM CCP2 niveau 5 — Développer une application e-commerce de montres de luxe complète en PHP/MySQL.",
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "MODE 83",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Draguignan",
+        "addressRegion": "Provence-Alpes-Côte d'Azur",
+        "addressCountry": "FR"
+      }
+    },
+    "educationalLevel": "Niveau 5 (Bac+2)",
+    "teaches": ["PHP", "MySQL", "HTML5", "CSS3", "Bootstrap", "JavaScript", "API REST"],
+    "inLanguage": "fr",
+    "occupationalCategory": "Développeur Web et Web Mobile"
+  }
+  </script>
+
+  <!-- Favicon principal -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+
+  <!-- Version haute résolution -->
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+
+  <!-- Option WebP moderne -->
+  <link rel="icon" type="image/webp" href="images/favicon.webp">
+
+  <!-- Compatibilité Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180x180.png">
+
+  <title>Cahier des charges — Chrono Prestige | DWWM CCP2 — MODE 83</title>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       VARIABLES LUXURY — PALETTE CHRONO PRESTIGE
+    ═══════════════════════════════════════════════ */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-dark:   #8B6914;
+      --obsidian:    #0A0A0B;
+      --charcoal:    #111113;
+      --carbon:      #1A1A1E;
+      --graphite:    #222228;
+      --smoke:       #2E2E36;
+      --silver:      #9B9BA8;
+      --pearl:       #D4D4E0;
+      --ivory:       #F5F0E8;
+      --crimson:     #C0392B;
+      --emerald:     #27AE60;
+      --sapphire:    #2980B9;
+      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-alt:    'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'Montserrat', Arial, sans-serif;
+      --transition:  cubic-bezier(0.4, 0, 0.2, 1);
+      --radius:      4px;
+      --radius-lg:   12px;
+      --shadow-gold: 0 0 40px rgba(201,168,76,0.15);
+      --shadow-card: 0 8px 48px rgba(0,0,0,0.6);
+    }
+
+    /* ═══════════════════════════════════════════════
+       BASE & RESET
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--pearl);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.8;
+      overflow-x: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    }
+
+    /* ═══════════════════════════════════════════════
+       SKIP LINK ACCESSIBILITÉ
+    ═══════════════════════════════════════════════ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--obsidian);
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      border-radius: 0 0 var(--radius) var(--radius);
+      z-index: 9999;
+      transition: top 0.3s;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ═══════════════════════════════════════════════
+       TYPOGRAPHIE
+    ═══════════════════════════════════════════════ */
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    p, li, dd, dt, td, th, label, figcaption { font-size: 1rem; }
+
+    td{
+      color: #fff !important;
+    }
+
+    .text-gold     { color: var(--gold) !important; }
+    .text-silver   { color: var(--silver) !important; }
+    .text-ivory    { color: var(--ivory) !important; }
+    .text-pearl    { color: var(--pearl) !important; }
+
+    .display-serif {
+      font-family: var(--font-alt);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.06em;
+    }
+
+    .label-caps {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--charcoal); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    /* ═══════════════════════════════════════════════
+       FOCUS VISIBLE — ACCESSIBILITÉ
+    ═══════════════════════════════════════════════ */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    /* ═══════════════════════════════════════════════
+       SÉPARATEUR OR
+    ═══════════════════════════════════════════════ */
+    .gold-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto;
+    }
+    .gold-divider-left { margin-left: 0; }
+
+    /* ═══════════════════════════════════════════════
+       BARRE DE PROGRESSION
+    ═══════════════════════════════════════════════ */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 1100;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+      transition: width 0.1s linear;
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    #main-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(10,10,11,0.95);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      transition: box-shadow 0.4s var(--transition);
+    }
+    #main-header.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,0.8); }
+
+    .navbar-brand-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      color: var(--ivory);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .navbar-brand-text span { color: var(--gold); }
+    .brand-tagline {
+      font-family: var(--font-alt);
+      font-size: 1rem;
+      color: var(--silver);
+      letter-spacing: 0.3em;
+      display: block;
+      margin-top: -4px;
+      font-style: italic;
+    }
+
+    .nav-link-luxury {
+      font-family: var(--font-sans);
+      font-size: 1rem !important;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver) !important;
+      padding: 0.4rem 0.75rem !important;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-link-luxury::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; right: 50%;
+      height: 1px; background: var(--gold);
+      transition: left 0.3s, right 0.3s;
+    }
+    .nav-link-luxury:hover,
+    .nav-link-luxury.active {
+      color: var(--gold) !important;
+    }
+    .nav-link-luxury:hover::after,
+    .nav-link-luxury.active::after {
+      left: 0.75rem; right: 0.75rem;
+    }
+
+    .navbar-toggler {
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.375rem 0.625rem;
+    }
+    .navbar-toggler:focus { box-shadow: 0 0 0 2px var(--gold); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23C9A84C' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(201,168,76,0.03) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Monogram décoratif */
+    .hero-monogram {
+      font-family: var(--font-serif);
+      font-size: clamp(8rem, 25vw, 18rem);
+      font-weight: 900;
+      color: rgba(201,168,76,0.04);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: -0.05em;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--ivory);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-subtitle {
+      font-family: var(--font-alt);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--silver);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 3rem;
+      background: rgba(201,168,76,0.08);
+    }
+    .hero-stat {
+      flex: 1 1 120px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      background: rgba(10,10,11,0.6);
+      transition: background 0.3s;
+    }
+    .hero-stat:hover { background: rgba(201,168,76,0.06); }
+    .hero-stat-number {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 1rem;
+      color: var(--silver);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .badge-luxury {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,76,0.35);
+      color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+    .badge-luxury.badge-ccp {
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border-color: var(--gold);
+    }
+
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+      color: var(--obsidian);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius);
+      border: none;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.4);
+      color: var(--obsidian);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.5rem;
+      color: var(--silver);
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-indicator svg { animation: bounce-scroll 2s infinite; }
+    @keyframes bounce-scroll {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       SECTIONS GÉNÉRALES
+    ═══════════════════════════════════════════════ */
+    .section-luxury {
+      padding: clamp(4rem, 10vw, 8rem) 0;
+      position: relative;
+    }
+    .section-luxury + .section-luxury { border-top: 1px solid rgba(201,168,76,0.08); }
+
+    .section-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      font-family: var(--font-alt);
+      font-size: 1.2rem;
+      color: var(--silver);
+      font-style: italic;
+      margin-bottom: 3rem;
+    }
+
+    /* Alterner fond de section */
+    .section-alt { background-color: var(--charcoal); }
+    .section-dark { background-color: var(--carbon); }
+
+    /* ═══════════════════════════════════════════════
+       CARTES
+    ═══════════════════════════════════════════════ */
+    .card-luxury {
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: transform 0.35s var(--transition), border-color 0.35s, box-shadow 0.35s;
+      height: 100%;
+    }
+    .card-luxury:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,0.35);
+      box-shadow: var(--shadow-gold);
+    }
+    .card-icon {
+      width: 3rem; height: 3rem;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+    .card-luxury h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+    }
+    .card-luxury p { font-size: 1rem; color: var(--silver); margin: 0; }
+
+    /* ═══════════════════════════════════════════════
+       TABLEAU ARCHITECTURE
+    ═══════════════════════════════════════════════ */
+    .table-luxury {
+      --bs-table-bg: transparent;
+      --bs-table-border-color: rgba(201,168,76,0.12);
+      --bs-table-striped-bg: rgba(201,168,76,0.03);
+      --bs-table-hover-bg: rgba(201,168,76,0.06);
+      color: var(--pearl);
+      font-size: 1rem;
+    }
+    .table-luxury thead th {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom-color: rgba(201,168,76,0.25);
+      background: rgba(201,168,76,0.06);
+      padding: 1rem 1.25rem;
+      white-space: nowrap;
+    }
+    .table-luxury tbody td {
+      font-size: 1rem;
+      padding: 0.875rem 1.25rem;
+      vertical-align: middle;
+      border-color: rgba(201,168,76,0.08);
+    }
+    .table-responsive { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid rgba(201,168,76,0.12); }
+
+    /* ═══════════════════════════════════════════════
+       CODE BLOCS
+    ═══════════════════════════════════════════════ */
+    .code-block {
+      background: var(--graphite);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      padding: 1.5rem;
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 1rem;
+      color: var(--pearl);
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+    .code-block .code-comment { color: var(--silver); font-style: italic; }
+    .code-block .code-key   { color: var(--gold); }
+    .code-block .code-val   { color: #98C379; }
+    .code-block .code-kw    { color: #C678DD; }
+    .code-block .code-str   { color: #E5C07B; }
+    .code-block .code-func  { color: #61AFEF; }
+    .code-label {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 0.5rem 1rem;
+      display: inline-block;
+      margin-bottom: 0;
+    }
+    .code-wrap { margin-bottom: 2rem; }
+
+    /* ═══════════════════════════════════════════════
+       TREE ARBORESCENCE
+    ═══════════════════════════════════════════════ */
+    .tree { list-style: none; padding: 0; font-family: 'Courier New', monospace; font-size: 1rem; }
+    .tree li { position: relative; padding: 0.25rem 0 0.25rem 1.75rem; color: var(--pearl); }
+    .tree li::before { content: '├─'; position: absolute; left: 0; color: rgba(201,168,76,0.4); }
+    .tree li:last-child::before { content: '└─'; }
+    .tree .tree-folder { color: var(--gold); font-weight: 600; }
+    .tree .tree-file   { color: var(--pearl); }
+    .tree .tree-comment { color: var(--silver); font-style: italic; font-size: 1rem; }
+    .tree-root {
+      background: var(--graphite);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.5rem 1.5rem 1rem;
+      font-size: 1rem;
+    }
+    .tree-root-label { color: var(--gold); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; display: block; }
+    .tree-sub { list-style: none; padding: 0 0 0 1.5rem; }
+    .tree-sub li::before { content: '├─'; position: absolute; left: 0; color: rgba(201,168,76,0.25); }
+    .tree-sub li:last-child::before { content: '└─'; }
+
+    /* ═══════════════════════════════════════════════
+       TIMELINE INSTALLATION
+    ═══════════════════════════════════════════════ */
+    .timeline { position: relative; padding-left: 2.5rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0.6rem; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    }
+    .timeline-step { position: relative; margin-bottom: 2.5rem; }
+    .timeline-step:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -2rem;
+      width: 2.2rem; height: 2.2rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--obsidian);
+      box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    }
+    .timeline-content {
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .timeline-content h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESSOURCES
+    ═══════════════════════════════════════════════ */
+    .resource-group {
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .resource-group-header {
+      background: rgba(201,168,76,0.08);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .resource-group-header h3 {
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--gold);
+    }
+    .resource-list { list-style: none; padding: 1rem 1.5rem; margin: 0; }
+    .resource-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.06);
+      font-size: 1rem;
+    }
+    .resource-list li:last-child { border-bottom: none; }
+    .resource-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-weight: 500;
+      transition: color 0.3s, gap 0.3s;
+    }
+    .resource-link:hover { color: var(--gold); gap: 0.65rem; }
+    .resource-link::after { content: '→'; font-size: 1rem; }
+    .resource-desc { color: var(--silver); font-size: 1rem; margin-left: 0.5rem; }
+
+    /* ═══════════════════════════════════════════════
+       IDENTIFIANTS
+    ═══════════════════════════════════════════════ */
+    .creds-card {
+      background: var(--graphite);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+    .creds-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      font-size: 1rem;
+    }
+    .creds-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .creds-label {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 6rem;
+    }
+    .creds-value {
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      color: var(--ivory);
+      background: rgba(201,168,76,0.08);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    /* ═══════════════════════════════════════════════
+       CCP2 COMPÉTENCES
+    ═══════════════════════════════════════════════ */
+    .ccp-group {
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .ccp-header {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .ccp-badge {
+      background: var(--gold);
+      color: var(--obsidian);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+    .ccp-header h3 { font-size: 1.1rem; margin: 0; color: var(--ivory); }
+    .ccp-list { list-style: none; padding: 1rem 1.5rem; margin: 0; }
+    .ccp-list li {
+      padding: 0.5rem 0 0.5rem 1.75rem;
+      position: relative;
+      font-size: 1rem;
+      color: var(--pearl);
+      border-bottom: 1px solid rgba(201,168,76,0.05);
+    }
+    .ccp-list li:last-child { border-bottom: none; }
+    .ccp-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 0.85rem; height: 0.85rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C9A84C'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    .check-icon { color: var(--gold); margin-right: 0.5rem; }
+
+    /* ═══════════════════════════════════════════════
+       AVERTISSEMENT
+    ═══════════════════════════════════════════════ */
+    .alert-luxury {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      padding: 1.25rem 1.5rem;
+      color: var(--pearl);
+      font-size: 1rem;
+    }
+    .alert-luxury strong { color: var(--gold); }
+
+    .alert-info-luxury {
+      background: rgba(41,128,185,0.08);
+      border: 1px solid rgba(41,128,185,0.25);
+      border-left: 4px solid var(--sapphire);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      padding: 1.25rem 1.5rem;
+      color: var(--pearl);
+      font-size: 1rem;
+    }
+    .alert-info-luxury strong { color: #5DADE2; }
+
+    /* ═══════════════════════════════════════════════
+       INTRO & CONCLUSION
+    ═══════════════════════════════════════════════ */
+    .intro-quote {
+      font-family: var(--font-alt);
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pearl);
+      line-height: 1.8;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.75rem;
+      margin: 2.5rem 0;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    .highlight-box h3 { font-size: 1.2rem; color: var(--gold); margin-bottom: 1rem; }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    #main-footer {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 3rem 0 2rem;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-text { font-size: 1rem; color: var(--silver); line-height: 1.7; }
+    .footer-divider { border-color: rgba(201,168,76,0.12); }
+
+    /* ═══════════════════════════════════════════════
+       BOUTON RETOUR HAUT — ASCENSEUR PREMIUM
+    ═══════════════════════════════════════════════ */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 990;
+      width: 3.5rem; height: 3.5rem;
+      background: var(--carbon);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.9);
+      transition: opacity 0.4s, visibility 0.4s, transform 0.4s var(--transition), border-color 0.3s, box-shadow 0.3s;
+      color: var(--gold);
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+    #back-to-top:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 25px rgba(201,168,76,0.35), inset 0 0 20px rgba(201,168,76,0.08);
+      transform: translateY(-3px) scale(1.05);
+    }
+    #back-to-top.ascending {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(201,168,76,0.5);
+      animation: elevator-pulse 0.5s ease infinite alternate;
+    }
+    @keyframes elevator-pulse {
+      0%  { box-shadow: 0 0 20px rgba(201,168,76,0.3); }
+      100%{ box-shadow: 0 0 40px rgba(201,168,76,0.7); }
+    }
+    #back-to-top.arrived { animation: arrived-glow 0.8s ease-out forwards; }
+    @keyframes arrived-glow {
+      0%  { box-shadow: 0 0 40px rgba(201,168,76,0.8); transform: scale(1.2); }
+      100%{ box-shadow: 0 0 0 rgba(201,168,76,0); transform: scale(1); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       ANIMATIONS SCROLL REVEAL
+    ═══════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left  { transform: translateX(-35px); }
+    .reveal-left.visible { transform: translateX(0); opacity: 1; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ═══════════════════════════════════════════════
+       UTILITAIRES BOOTSTRAP OVERRIDE
+    ═══════════════════════════════════════════════ */
+    .bg-carbon   { background-color: var(--carbon) !important; }
+    .bg-graphite { background-color: var(--graphite) !important; }
+
+    /* ═══════════════════════════════════════════════
+       PETITS ÉCRANS
+    ═══════════════════════════════════════════════ */
+    @media (max-width: 575.98px) {
+      .hero-title { letter-spacing: 0.04em; }
+      .hero-stat { padding: 1rem 0.75rem; }
+      #back-to-top { bottom: 1rem; right: 1rem; width: 3rem; height: 3rem; }
+      .timeline { padding-left: 2rem; }
+      .timeline-dot { left: -1.7rem; width: 1.9rem; height: 1.9rem; font-size: 0.95rem; }
+    }
+
+    @media (max-width: 767.98px) {
+      .navbar-collapse { background: rgba(10,10,11,0.98); padding: 1rem; border-top: 1px solid rgba(201,168,76,0.15); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ══════ Défilement de progression de la barre ══════ -->
+  <div id="scroll-progress" role="progressbar" aria-label="Progression de lecture" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ══════ PASSER LE LIEN ══════ -->
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <!-- ══════════════════════════════════
+       EN-TÊTE / NAVIGATION
+  ══════════════════════════════════ -->
+  <header id="main-header" role="banner">
+    <nav class="navbar navbar-expand-lg py-3" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+
+        <!-- Marque -->
+        <a class="navbar-brand d-flex flex-column" href="#hero" aria-label="Chrono Prestige — Retour en haut">
+          <span class="navbar-brand-text">CHRONO<span>&nbsp;PRESTIGE</span></span>
+          <span class="brand-tagline">Cahier des charges</span>
+        </a>
+
+        <!-- Basculeur mobile -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navMain"
+                aria-controls="navMain" aria-expanded="false"
+                aria-label="Ouvrir le menu de navigation" title="Cliquez ici">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <!-- Liens de navigation -->
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto gap-1" role="list">
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#introduction" aria-label="Aller à l'Introduction">Introduction</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#presentation" aria-label="Aller à la Présentation">Projet</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#architecture" aria-label="Aller à l'Architecture">Architecture</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#fonctionnalites" aria-label="Aller aux Fonctionnalités">Fonctionnalités</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#api" aria-label="Aller à la Documentation API">API</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#installation" aria-label="Aller à l'Installation">Installation</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#ressources" aria-label="Aller aux Ressources">Ressources</a></li>
+            <li class="nav-item" role="listitem"><a class="nav-link nav-link-luxury" href="#evaluation" aria-label="Aller aux Critères CCP2">CCP2</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════
+       CONTENU PRINCIPAL
+  ══════════════════════════════════ -->
+  <main id="main-content" role="main">
+
+    <!-- ════════════════════════════════
+         SECTION 0 — HÉROS
+    ════════════════════════════════ -->
+    <section id="hero" role="region" aria-label="En-tête du projet Chrono Prestige">
+      <div aria-hidden="true" class="hero-monogram">CP</div>
+      <div class="container text-center position-relative">
+
+        <p class="hero-eyebrow">MODE 83 — Formation DWWM niveau 5</p>
+
+        <h1 class="hero-title">
+          CHRONO<br><span>PRESTIGE</span>
+        </h1>
+
+        <p class="hero-subtitle display-serif">
+          Application e-commerce de montres de luxe
+        </p>
+
+        <!-- Badges -->
+        <div class="hero-badges" role="list" aria-label="Caractéristiques du projet">
+          <span class="badge-luxury badge-ccp" role="listitem">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm2.5 5.5l-4 4-2-2L3 9l3.5 3.5L12 7 10.5 5.5z"/></svg>
+            CCP2 — Titre DWWM
+          </span>
+          <span class="badge-luxury" role="listitem">PHP 8.3 + MySQL</span>
+          <span class="badge-luxury" role="listitem">Bootstrap 5.3</span>
+          <span class="badge-luxury" role="listitem">API REST JSON</span>
+          <span class="badge-luxury" role="listitem">Architecture MVC</span>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="hero-stats" role="list" aria-label="Statistiques du projet">
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" aria-label="5181 lignes de code">&#8776; 5&nbsp;181</span>
+            <span class="hero-stat-label">Lignes de code</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" aria-label="15 fichiers sources">15</span>
+            <span class="hero-stat-label">Fichiers sources</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" aria-label="7 tables SQL">7</span>
+            <span class="hero-stat-label">Tables SQL</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" aria-label="8 endpoints API">8</span>
+            <span class="hero-stat-label">Endpoints API</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <span class="hero-stat-number" aria-label="12 montres en catalogue">12</span>
+            <span class="hero-stat-label">Montres catalogue</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <a href="#introduction" class="btn-hero" role="button" aria-label="Découvrir le projet — aller à l'introduction">
+          Découvrir le projet
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+
+      <!-- Indicateur de défilement -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="label-caps" style="font-size:0.75rem;"></span>
+        <!-- <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg> -->
+      </div>
+      
+    </section>
+    <br>
+
+    <!-- ════════════════════════════════
+         SECTION 1 — INTRODUCTION PÉDAGOGIQUE
+    ════════════════════════════════ -->
+    <section id="introduction" class="section-luxury section-alt" role="region" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+
+            <p class="section-eyebrow reveal">Pour les stagiaires DWWM CCP2</p>
+            <h2 id="intro-title" class="section-title reveal">Bienvenue dans votre<br><span class="text-gold">aventure de code</span></h2>
+            <div class="gold-divider reveal"></div>
+
+            <blockquote class="intro-quote reveal">
+              « L'excellence n'est pas un acte, c'est une habitude. <br> Ce projet est votre chance de la cultiver, ligne de code après ligne de code. »
+            </blockquote>
+
+            <div class="reveal">
+              <p>Vous êtes en formation de <strong class="text-ivory">Développeur Web et Web Mobile (DWWM)</strong> de niveau 5. <br> Vous avez acquis les bases du front-end, de la programmation et de la gestion de bases de données. <br> Il est maintenant temps de tout mettre en pratique dans un projet concret, ambitieux et professionnel.</p>
+              <p>Ce document est votre <strong class="text-ivory">cahier des charges</strong> — la feuille de route complète du projet <strong class="text-gold">Chrono Prestige</strong>, une boutique en ligne de montres de luxe que vous allez concevoir et développer <strong class="text-ivory">entièrement de zéro</strong>.</p>
+            </div>
+
+            <div class="row g-4 my-2">
+              <div class="col-md-6">
+                <div class="card-luxury reveal reveal-delay-1">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <h3>En autonomie ou en binôme</h3>
+                  <p>Vous travaillerez seul ou à deux stagiaires. <br> La collaboration reproduit les conditions réelles d'une équipe de développement professionnelle.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card-luxury reveal reveal-delay-2">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </div>
+                  <h3>Aucun code fourni</h3>
+                  <p>Vous disposez uniquement de ce cahier des charges et des liens vers les ressources pédagogiques. <br> Tout le code sera produit par vous.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card-luxury reveal reveal-delay-1">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </div>
+                  <h3>Cours &amp; documentation</h3>
+                  <p>Les liens vers les documentations officielles <br> (PHP, MySQL, Bootstrap, MDN, etc.) vous guideront à chaque étape du développement.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card-luxury reveal reveal-delay-2">
+                  <div class="card-icon" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </div>
+                  <h3>Validation CCP2</h3>
+                  <p>Ce projet vous permettra de démontrer toutes les compétences requises pour valider la partie CCP2 de votre titre professionnel DWWM.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert-luxury reveal mt-4" role="note">
+              <strong>📋 Votre mission :</strong> <br> Développer l'application <strong><em>Chrono Prestige</em></strong> dans son intégralité — interface utilisateur, back-end PHP, base de données MySQL — en respectant scrupuleusement ce cahier des charges. <br> Aucun code ne vous sera remis ; seuls le cours et les liens nécessaires vous accompagneront.
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 2 — PRÉSENTATION DU PROJET
+    ════════════════════════════════ -->
+    <section id="presentation" class="section-luxury" role="region" aria-labelledby="pres-title">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <p class="section-eyebrow reveal">Le projet</p>
+            <h2 id="pres-title" class="section-title reveal">Chrono Prestige —<br><span class="text-gold">Un e-commerce de luxe</span></h2>
+            <div class="gold-divider gold-divider-left reveal"></div>
+            <p class="section-subtitle reveal" style="font-size: 1.4rem;">Une boutique en ligne haut de gamme dédiée aux montres d'exception</p>
+
+            <div class="reveal">
+              <p><strong class="text-ivory">Chrono Prestige</strong> est une application web full-stack destinée à la vente en ligne de montres de prestige. <br> Elle propose un catalogue de 12 pièces d'exception, un système de compte membres complet, un panier d'achat persistant, un programme de fidélité à points, et un tableau de bord administrateur sécurisé.</p>
+              <p>L'application est construite selon une architecture <br> <strong class="text-ivory">MVC (Modèle — Vue — Contrôleur)</strong> en PHP orienté objet, avec une API REST interne consommée en JavaScript côté client via <code class="text-gold">Fetch API</code>. <br> Le rendu de l'interface est géré par un fichier <strong class="text-ivory">index.php</strong> unique (SPA-like), enrichi par une feuille de style Bootstrap 5 et un JavaScript vanilla organisé.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="highlight-box reveal">
+              <h3>
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" style="margin-right:0.5rem;"><path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492z"/></svg>
+                Stack technologique
+              </h3>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Technologies utilisées">
+                  <thead><tr><th scope="col">Couche</th><th scope="col">Technologie</th></tr></thead>
+                  <tbody>
+                    <tr><td style="color: #fff;">Back-end</td><td class="text-gold">PHP 8.3 — POO / PDO</td></tr>
+                    <tr><td style="color: #fff;">Base de données</td><td class="text-gold">MySQL / MariaDB — utf8mb4</td></tr>
+                    <tr><td style="color: #fff;">Front-end</td><td class="text-gold">HTML5 / CSS3 / JS ES2022</td></tr>
+                    <tr><td style="color: #fff;">Framework CSS</td><td class="text-gold">Bootstrap 5.3.0</td></tr>
+                    <tr><td style="color: #fff;">Requêtes AJAX</td><td class="text-gold">Fetch API (100% vanilla)</td></tr>
+                    <tr><td style="color: #fff;">Auth</td><td class="text-gold">Session PHP + password_hash()</td></tr>
+                    <tr><td style="color: #fff;">Serveur local</td><td class="text-gold">XAMPP / WAMP / MAMP</td></tr>
+                    <tr><td style="color: #fff;">Versioning</td><td class="text-gold">Git + GitHub</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 3 — ARCHITECTURE DES FICHIERS
+    ════════════════════════════════ -->
+    <section id="architecture" class="section-luxury section-alt" role="region" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">Structure du projet</p>
+          <h2 id="arch-title" class="section-title reveal">Architecture des <span class="text-gold">fichiers</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal" style="font-size: 1.4rem;">15 fichiers organisés selon le pattern MVC</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="reveal">
+              <div class="tree-root" role="tree" aria-label="Arborescence du projet Chrono Prestige">
+                <span class="tree-root-label" role="treeitem" aria-expanded="true">📁 chrono-prestige/</span>
+                <ul class="tree" role="group">
+                  <li role="treeitem"><span class="tree-file">index.php</span> <span class="tree-comment">— Point d'entrée HTML+PHP</span></li>
+                  <li role="treeitem"><span class="tree-file">database.sql</span> <span class="tree-comment">— Schéma + 12 montres</span></li>
+                  <li role="treeitem"><span class="tree-file">.htaccess</span> <span class="tree-comment">— Sécurité Apache</span></li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 config/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">db.php</span> <span class="tree-comment">— Singleton PDO</span></li>
+                    </ul>
+                  </li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 models/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">ProductModel.php</span></li>
+                      <li role="treeitem"><span class="tree-file">UserModel.php</span></li>
+                      <li role="treeitem"><span class="tree-file">CartModel.php</span></li>
+                      <li role="treeitem"><span class="tree-file">Models.php</span> <span class="tree-comment">— Wishlist/Orders/Loyalty/Newsletter</span></li>
+                    </ul>
+                  </li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 api/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">_helpers.php</span></li>
+                      <li role="treeitem"><span class="tree-file">auth.php</span></li>
+                      <li role="treeitem"><span class="tree-file">products.php</span></li>
+                      <li role="treeitem"><span class="tree-file">cart.php</span></li>
+                      <li role="treeitem"><span class="tree-file">wishlist.php</span></li>
+                      <li role="treeitem"><span class="tree-file">orders.php</span></li>
+                      <li role="treeitem"><span class="tree-file">admin.php</span></li>
+                      <li role="treeitem"><span class="tree-file">newsletter.php</span></li>
+                      <li role="treeitem"><span class="tree-file">currency.php</span></li>
+                    </ul>
+                  </li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 css/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">styles.css</span> <span class="tree-comment">— CSS identique front</span></li>
+                    </ul>
+                  </li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 js/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">script.js</span> <span class="tree-comment">— Fetch API / SPA</span></li>
+                    </ul>
+                  </li>
+                  <li role="treeitem" aria-expanded="true">
+                    <span class="tree-folder">📁 images/</span>
+                    <ul class="tree-sub" role="group">
+                      <li role="treeitem"><span class="tree-file">montre-*.jpg</span> <span class="tree-comment">— 12 photos de montres</span></li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="reveal">
+              <div class="table-responsive">
+                <table class="table table-luxury table-hover" aria-label="Description détaillée des fichiers du projet">
+                  <caption class="text-silver" style="caption-side:top; font-size:1rem; padding-bottom:0.75rem;">Description des fichiers sources (15 fichiers)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Fichier</th>
+                      <th scope="col">Rôle</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">index.php</th><td style="color: #fff;">Page HTML unique + <code>session_start()</code> PHP. <br> Point d'entrée de l'application (SPA-like).</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">database.sql</th><td style="color: #fff;">Schéma MySQL complet <br> — 7 tables + 12 montres pré-chargées (seed).</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">config/db.php</th><td style="color: #fff;">Singleton PDO <br> — une seule connexion à la base de données réutilisée partout.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">models/ProductModel.php</th><td style="color: #fff;">CRUD complet du catalogue de montres <br> (lecture, création, mise à jour, suppression).</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">models/UserModel.php</th><td style="color: #fff;">Authentification avec <code>password_hash()</code> bcrypt. <br> Register, login, session.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">models/CartModel.php</th><td style="color: #fff;">Panier en base de données pour les membres connectés.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">models/Models.php</th><td style="color: #fff;">Modèles regroupés : Wishlist, Orders, LoyaltyModel <br> (4 niveaux), NewsletterModel.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/_helpers.php</th><td style="color: #fff;">Fonctions utilitaires partagées <br> — <code>jsonResponse()</code>, <code>requireAuth()</code>, session cart/wishlist.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/auth.php</th><td style="color: #fff;">Endpoints : register / login / logout / session.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/products.php</th><td style="color: #fff;">Listing public + CRUD admin avec upload d'images Base64.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/cart.php</th><td style="color: #fff;">add / update / remove / clear / sync <br> (panier BD + session anonyme).</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/wishlist.php</th><td style="color: #fff;">Toggle ajout/retrait atomique + get.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/orders.php</th><td style="color: #fff;">Créer commande <br> — stock décrémenté, points de fidélité crédités.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/admin.php</th><td style="color: #fff;">Dashboard / toggle_member / delete_member. <br> Accès admin uniquement.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/newsletter.php</th><td style="color: #fff;">Inscription newsletter / liste des abonnés (admin).</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">api/currency.php</th><td style="color: #fff;">Persistance de la devise sélectionnée en session + base de données.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">js/script.js</th><td style="color: #fff;">Toutes les fonctionnalités front-end. <br> 100 % Fetch API, JavaScript vanilla ES2022.</td></tr>
+                    <tr><th scope="row" class="text-gold" style="font-family:monospace;font-weight:500;">css/styles.css</th><td style="color: #fff;">Feuille de style complète <br> — identique à la version finale de l'application front end.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 4 — BASE DE DONNÉES
+    ════════════════════════════════ -->
+    <section id="base-de-donnees" class="section-luxury" role="region" aria-labelledby="db-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">MySQL / MariaDB</p>
+          <h2 id="db-title" class="section-title reveal">Base de <span class="text-gold">données</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal" style="font-size: 1.4rem;">7 tables relationnelles — encodage utf8mb4, moteur InnoDB</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+              </div>
+              <h3>products</h3>
+              <p>Catalogue des 12 montres. <br> Champs : <code>id</code>, <code>brand</code>, <code>name</code>, <code>ref</code> (UNIQUE), <code>price</code>, <code>category</code>, <code>badge</code>, <code>img</code>, <code>diameter</code>, <code>movement</code>, <code>power</code>, <code>waterproof</code>, <code>material</code>, <code>stock</code>, <code>is_new</code>, <code>featured</code>, <code>active</code>, <code>description</code>.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-1">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <h3>users</h3>
+              <p>Comptes membres. <br> Champs : <code>id</code>, <code>email</code> (UNIQUE), <code>prenom</code>, <code>nom</code>, <code>password_hash</code> (bcrypt), <code>inactive</code>, <code>currency</code>, <code>created_at</code>. <br> Aucun mot de passe en clair.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-2">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <h3>user_cart</h3>
+              <p>Panier par utilisateur. <br> Clé composite UNIQUE <code> <br>(user_id, product_id)</code>. <br> Clés étrangères CASCADE sur users et products. <br> Champs : <code>id</code>, <code>user_id</code>, <code>product_id</code>, <code>qty</code>.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h3>user_wishlist</h3>
+              <p>Favoris par utilisateur. <br> Structure identique à <code>user_cart</code>. <br> Clé UNIQUE <code>(user_id, product_id)</code>. <br> Permet le toggle atomique <br> (ajout/retrait en une requête).</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-1">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <h3>orders</h3>
+              <p>Commandes validées. <br> Champs : <code>id</code>, <code>user_id</code>, <code>client_name</code>, <code>email</code>, <code>total</code> (DECIMAL), <code>points</code>, <code>items_json</code> <br> (sérialisation du panier), <code>created_at</code>.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-2">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <h3>loyalty</h3>
+              <p>Programme de fidélité. <br> Champs : <code>user_id</code> (UNIQUE), <code>points</code>, <code>order_count</code>, <code>gifts</code>. <br> 4 niveaux de statut selon les points accumulés.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-lg-6">
+            <div class="card-luxury reveal">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <h3>newsletter</h3>
+              <p>Abonnés newsletter. <br> Champs : <code>id</code>, <code>email</code> (UNIQUE), <code>created_at</code>. <br> Inscription ouverte aux visiteurs non connectés.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="alert-info-luxury reveal" role="note">
+              <strong>💡 Conseil de construction :</strong> <br> Commencez par créer la base de données et importer le fichier <code>database.sql</code>. <br> Cela vous donnera immédiatement 12 montres en catalogue et une structure de tables claire à exploiter. <br> Testez chaque table dans phpMyAdmin avant d'écrire une ligne de PHP.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 5 — FONCTIONNALITÉS
+    ════════════════════════════════ -->
+    <section id="fonctionnalites" class="section-luxury section-alt" role="region" aria-labelledby="feat-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">Ce que l'application doit faire</p>
+          <h2 id="feat-title" class="section-title reveal">Fonctionnalités <span class="text-gold">détaillées</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal" style="font-size: 1.5rem;">10 modules fonctionnels à implémenter</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Catalogue -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal" style="border-top: 3px solid var(--gold);">
+              <p class="label-caps mb-2" aria-hidden="true">Module 1</p>
+              <h3>Catalogue de montres</h3>
+              <p>Affichage de 12 montres de luxe avec photo, nom, marque, référence, prix et badge (NEW / bestseller / exclusive). <br> Filtrage par catégorie <br> (sport, diver, dress, aviation, complication). Tri par prix et nouveauté. <br> Fiche détaillée au clic.</p>
+            </div>
+          </div>
+          <!-- Auth -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-1" style="border-top: 3px solid var(--gold);">
+              <p class="label-caps mb-2" aria-hidden="true">Module 2</p>
+              <h3>Authentification membres</h3>
+              <p>Inscription avec prénom, nom, adresse mail et mot de passe (min. 6 caractères, bcrypt). Connexion par adresse mail/mot de passe. Session PHP persistante. Déconnexion. Transfert automatique du panier anonyme vers le compte à la connexion.</p>
+            </div>
+          </div>
+          <!-- Panier -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-2" style="border-top: 3px solid var(--gold);">
+              <p class="label-caps mb-2" aria-hidden="true">Module 3</p>
+              <h3>Panier d'achat</h3>
+              <p>Panier persistant en base de données pour les membres. <br> Panier en session PHP pour les visiteurs anonymes. <br> Actions : ajouter, modifier la quantité, supprimer, vider. <br> Synchronisation automatique à la connexion.</p>
+            </div>
+          </div>
+          <!-- Wishlist -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal">
+              <p class="label-caps mb-2" aria-hidden="true">Module 4</p>
+              <h3>Liste des favoris</h3>
+              <p>Ajout/retrait de montres en favoris <br> (toggle atomique). <br> Accès réservé aux membres connectés. <br> Affichage du compteur dans la navigation. <br> Synchronisation en temps réel sans rechargement de page.</p>
+            </div>
+          </div>
+          <!-- Commandes -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-1">
+              <p class="label-caps mb-2" aria-hidden="true">Module 5</p>
+              <h3>Commandes</h3>
+              <p>Validation du panier en commande. <br> Vérification du stock avant confirmation. <br> Décrémentation automatique du stock. <br> Sérialisation des articles commandés en JSON. <br> Crédit des points de fidélité. <br> Historique des commandes.</p>
+            </div>
+          </div>
+          <!-- Fidélité -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-2">
+              <p class="label-caps mb-2" aria-hidden="true">Module 6</p>
+              <h3>Programme de fidélité</h3>
+              <p>4 niveaux de statut selon les points accumulés. <br> Points crédités à chaque commande validée. <br> Compteur de commandes et cadeaux. <br> Tableau de bord membre avec progression vers le niveau suivant.</p>
+            </div>
+          </div>
+          <!-- Admin -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal">
+              <p class="label-caps mb-2" aria-hidden="true">Module 7</p>
+              <h3>Espace administrateur</h3>
+              <p>Tableau de bord sécurisé <br> (session admin séparée). <br> CRUD complet du catalogue <br> — ajouter, modifier, supprimer une montre avec upload d'image <br> (Base64 → fichier serveur). <br> Gestion des membres : <br> activer/suspendre, supprimer.</p>
+            </div>
+          </div>
+          <!-- Newsletter -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-1">
+              <p class="label-caps mb-2" aria-hidden="true">Module 8</p>
+              <h3>Newsletter</h3>
+              <p>Formulaire d'inscription accessible aux visiteurs non connectés. <br> Validation d'adresse mail côté serveur. Blocage des doublons. <br> Liste des abonnés visible en admin. <br> Confirmation d'inscription en retour JSON.</p>
+            </div>
+          </div>
+          <!-- Devise -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal reveal-delay-2">
+              <p class="label-caps mb-2" aria-hidden="true">Module 9</p>
+              <h3>Sélecteur de devise</h3>
+              <p>Choix entre EUR, USD et CHF. <br> Persistance de la préférence en session PHP et en base de données (si connecté). <br> Affichage des prix convertis dans tout le catalogue. <br> Rejet des devises non supportées.</p>
+            </div>
+          </div>
+          <!-- Sécurité -->
+          <div class="col-md-6 col-xl-4">
+            <div class="card-luxury reveal">
+              <p class="label-caps mb-2" aria-hidden="true">Module 10</p>
+              <h3>Sécurité</h3>
+              <p>Mots de passe hashés avec <br> <code>password_hash()</code> bcrypt. <br> Requêtes PDO préparées <br> (anti-injection SQL). <br> En-têtes de sécurité HTTP <br> (<code>X-Content-Type-Options</code>, <code>Cache-Control</code>). <br> Contrôle d'accès par rôle <br> (visiteur / membre / admin). <br> Fichier <code>.htaccess</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 6 — API ENDPOINTS
+    ════════════════════════════════ -->
+    <section id="api" class="section-luxury" role="region" aria-labelledby="api-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">Documentation technique</p>
+          <h2 id="api-title" class="section-title reveal">Endpoints <span class="text-gold">API REST</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal" style="font-size: 1.5rem;">8 fichiers PHP — toutes les réponses au format JSON</p>
+        </div>
+
+        <div class="alert-luxury reveal mb-5" role="note">
+          <strong>Principe :</strong> <br> Toutes les requêtes sont envoyées en <code>POST</code> ou <code>GET</code> avec un body JSON. <br> Toutes les réponses sont en JSON avec <code>&#123; "success": true|false, ... &#125;</code>. <br> La fonction <code>jsonResponse()</code> centralise toutes les réponses dans <code>_helpers.php</code>.
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Auth -->
+          <div class="col-lg-6">
+            <div class="resource-group reveal">
+              <div class="resource-group-header">
+                <span class="text-gold" aria-hidden="true">🔐</span>
+                <h3>api/auth.php</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Endpoints auth.php">
+                  <thead><tr><th scope="col">Action</th><th scope="col">Description</th><th scope="col">Accès</th></tr></thead>
+                  <tbody>
+                    <tr><td class="text-gold" style="font-family:monospace;">register</td><td>Créer un compte membre</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">login</td><td>Connexion par adresse mail/mdp</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">logout</td><td>Déconnexion + vider session</td><td>Membre</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">session</td><td>Vérifier l'état de la session</td><td>Public</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products -->
+          <div class="col-lg-6">
+            <div class="resource-group reveal reveal-delay-1">
+              <div class="resource-group-header">
+                <span class="text-gold" aria-hidden="true">⌚</span>
+                <h3>api/products.php</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Endpoints products.php">
+                  <thead><tr><th scope="col">Action</th><th scope="col">Description</th><th scope="col">Accès</th></tr></thead>
+                  <tbody>
+                    <tr><td class="text-gold" style="font-family:monospace;">list</td><td>Catalogue public (actifs)</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">admin_list</td><td>Tous les produits</td><td>Admin</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">create</td><td>Ajouter une montre + image</td><td>Admin</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">update</td><td>Modifier une montre</td><td>Admin</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">delete</td><td>Supprimer une montre</td><td>Admin</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cart -->
+          <div class="col-lg-6">
+            <div class="resource-group reveal">
+              <div class="resource-group-header">
+                <span class="text-gold" aria-hidden="true">🛒</span>
+                <h3>api/cart.php</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Endpoints cart.php">
+                  <thead><tr><th scope="col">Action</th><th scope="col">Description</th><th scope="col">Accès</th></tr></thead>
+                  <tbody>
+                    <tr><td class="text-gold" style="font-family:monospace;">get</td><td>Lire le panier courant</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">add</td><td>Ajouter / mettre à jour</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">remove</td><td>Supprimer un article</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">clear</td><td>Vider le panier</td><td>Public</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">sync</td><td>Panier session → BD (login)</td><td>Membre</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlist + Orders -->
+          <div class="col-lg-6">
+            <div class="resource-group reveal reveal-delay-1 mb-3">
+              <div class="resource-group-header">
+                <span class="text-gold" aria-hidden="true">❤</span>
+                <h3>api/wishlist.php</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Endpoints wishlist.php">
+                  <thead><tr><th scope="col">Action</th><th scope="col">Description</th><th scope="col">Accès</th></tr></thead>
+                  <tbody>
+                    <tr><td class="text-gold" style="font-family:monospace;">toggle</td><td>Ajout / retrait atomique</td><td>Membre</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">get</td><td>Lire la wishlist</td><td>Membre</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="resource-group reveal reveal-delay-1">
+              <div class="resource-group-header">
+                <span class="text-gold" aria-hidden="true">📋</span>
+                <h3>api/orders.php + api/admin.php + api/newsletter.php + api/currency.php</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-luxury table-sm mb-0" aria-label="Autres endpoints API">
+                  <thead><tr><th scope="col">Fichier</th><th scope="col">Actions principales</th></tr></thead>
+                  <tbody>
+                    <tr><td class="text-gold" style="font-family:monospace;">orders.php</td><td>create (stock ↓, points ↑, panier vidé)</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">admin.php</td><td>dashboard / toggle_member / delete_member</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">newsletter.php</td><td>subscribe / list (admin)</td></tr>
+                    <tr><td class="text-gold" style="font-family:monospace;">currency.php</td><td>set (EUR/USD/CHF) / get</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Exemple de code JSON -->
+        <div class="row mt-4">
+          <div class="col-lg-6">
+            <p class="label-caps reveal mb-1">Exemple — Requête Fetch (JavaScript)</p>
+            <div class="code-block reveal" role="region" aria-label="Exemple de requête Fetch API JavaScript">
+              <pre>
+<span class="code-comment">// Appel à l'API d'authentification</span>
+<span class="code-kw">const</span> response = <span class="code-kw">await</span> <span class="code-func">fetch</span>(<span class="code-str">'api/auth.php'</span>, {
+  <span class="code-key">method</span>: <span class="code-str">'POST'</span>,
+  <span class="code-key">headers</span>: { <span class="code-str">'Content-Type'</span>: <span class="code-str">'application/json'</span> },
+  <span class="code-key">body</span>: <span class="code-func">JSON.stringify</span>({
+    <span class="code-key">action</span>: <span class="code-str">'login'</span>,
+    <span class="code-key">email</span>: <span class="code-str">'user@example.com'</span>,
+    <span class="code-key">password</span>: <span class="code-str">'monMotDePasse'</span>
+  })
+});
+<span class="code-kw">const</span> data = <span class="code-kw">await</span> response.<span class="code-func">json</span>();
+<span class="code-comment">// { "success": true, "user": { "id": 1, "prenom": "..." } }</span>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <p class="label-caps reveal mb-1">Exemple — Réponse JSON (PHP)</p>
+            <pre>
+            <div class="code-block reveal" role="region" aria-label="Exemple de réponse JSON PHP">
+<span class="code-comment">// Réponse succès de l'API</span>
+{
+  <span class="code-key">"success"</span>: <span class="code-val">true</span>,
+  <span class="code-key">"user"</span>: {
+    <span class="code-key">"id"</span>: <span class="code-val">1</span>,
+    <span class="code-key">"prenom"</span>: <span class="code-str">"Jean"</span>,
+    <span class="code-key">"nom"</span>: <span class="code-str">"Dupont"</span>,
+    <span class="code-key">"email"</span>: <span class="code-str">"user@example.com"</span>
+  },
+  <span class="code-key">"message"</span>: <span class="code-str">"Bienvenue, Jean."</span>
+}
+<span class="code-comment">// Réponse erreur :</span>
+{ <span class="code-key">"success"</span>: <span class="code-val">false</span>, <span class="code-key">"error"</span>: <span class="code-str">"Mot de passe incorrect."</span> }
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 7 — INSTALLATION
+    ════════════════════════════════ -->
+    <section id="installation" class="section-luxury section-alt" role="region" aria-labelledby="install-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-5">
+              <p class="section-eyebrow reveal">Mise en route</p>
+              <h2 id="install-title" class="section-title reveal">Installation <span class="text-gold">locale</span></h2>
+              <div class="gold-divider reveal"></div>
+              <p class="section-subtitle reveal" style="font-size: 1.6rem;">4 étapes pour démarrer sur XAMPP</p>
+            </div>
+
+            <div class="timeline" role="list" aria-label="Étapes d'installation">
+
+              <!-- Étape 1 -->
+              <div class="timeline-step reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true">1</div>
+                <div class="timeline-content">
+                  <h3>Créer la base de données</h3>
+                  <p>Ouvrez phpMyAdmin (<code>http://localhost:90/phpmyadmin</code>), si vous avez choisi d'utiliser le port 90 pour Xampp, puis exécutez :</p>
+                  <div class="code-block mt-2" role="region" aria-label="Commande SQL création base de données">
+<span class="code-comment">-- Dans l'onglet SQL de phpMyAdmin :</span> <br>
+<span class="code-key">CREATE DATABASE</span> <span class="code-val">chrono_prestige</span>
+  <span class="code-key">CHARACTER SET</span> <span class="code-str">utf8mb4</span>
+  <span class="code-key">COLLATE</span> <span class="code-str">utf8mb4_unicode_ci</span>;
+                  </div>
+                </div>
+              </div>
+
+              <!-- Étape 2 -->
+              <div class="timeline-step reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true">2</div>
+                <div class="timeline-content">
+                  <h3>Importer le schéma SQL</h3>
+                  <p>Sélectionnez la base <code>chrono_prestige</code> dans phpMyAdmin, <br> puis importez le fichier <code>database.sql</code> fourni. <br> Cela créera les 7 tables et insérera les 12 montres.</p>
+                  <div class="code-block mt-2" role="region" aria-label="Commande d'import SQL en ligne de commande">
+<span class="code-comment">-- Ou via le terminal :</span>
+mysql -u root -p chrono_prestige &lt; database.sql
+                  </div>
+                </div>
+              </div>
+
+              <!-- Étape 3 -->
+              <div class="timeline-step reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true">3</div>
+                <div class="timeline-content">
+                  <h3>Configurer config/db.php</h3>
+                  <p>Créez le fichier <code>config/db.php</code> avec les informations de connexion PDO :</p>
+                  <div class="code-block mt-2" role="region" aria-label="Code PHP de configuration de la base de données">
+                    <pre>
+<span class="code-comment">// config/db.php — Singleton PDO</span>
+<span class="code-func">define</span>(<span class="code-str">'DB_HOST'</span>, <span class="code-str">'localhost'</span>); <span class="code-comment">// Serveur MySQL (en général localhost)</span>
+<span class="code-func">define</span>(<span class="code-str">'DB_NAME'</span>, <span class="code-str">'chrono_prestige'</span>); <span class="code-comment">// Nom de la base de données</span>
+<span class="code-func">define</span>(<span class="code-str">'DB_USER'</span>, <span class="code-str">'root'</span>); <span class="code-comment">// Utilisateur MySQL</span>
+<span class="code-func">define</span>(<span class="code-str">'DB_PASS'</span>, <span class="code-str">''</span>);  <span class="code-comment">// Vide par défaut XAMPP</span>
+<span class="code-func">define</span>(<span class="code-str">'ADMIN_SESSION_KEY'</span>, <span class="code-str">'cp_admin_auth'</span>);
+                  </div>
+                </div>
+              </div>
+
+              <!-- Étape 4 -->
+              <div class="timeline-step reveal" role="listitem">
+                <div class="timeline-dot" aria-hidden="true">4</div>
+                <div class="timeline-content">
+                  <h3>Déposer dans htdocs et ouvrir</h3>
+                  <p>Copiez le dossier <code>chrono-prestige/</code> dans <code>C:\xampp\htdocs\</code> (Windows) ou <code>/opt/lampp/htdocs/</code> (Linux).</p>
+                  <div class="code-block mt-2" role="region" aria-label="URL d'accès à l'application">
+                    <pre>
+<span class="code-comment">// Ouvrir dans votre navigateur :</span>
+http://localhost:90/chrono-prestige/
+
+<span class="code-comment">// Admin :</span>
+http://localhost:90/chrono-prestige/?admin
+                  </div>
+                  <p class="mt-2 text-silver" style="font-size:1rem;">Tout vert dans le navigateur = l'application est fonctionnelle !</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Fichier de test -->
+            <div class="highlight-box reveal mt-4">
+              <h3>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Fichier de tests automatisés (test.php)
+              </h3>
+              <p>Un fichier <code>test.php</code> est disponible pour vérifier que votre installation est fonctionnelle. <br> Il teste automatiquement :</p>
+              <ul style="font-size:1rem; color:var(--pearl); line-height:2;">
+                <li>L'environnement PHP (≥ 8.0, extensions PDO/cURL/JSON)</li>
+                <li>La connexion à la base de données et l'existence des 7 tables</li>
+                <li>Les modèles PHP (ProductModel, UserModel, CartModel, LoyaltyModel)</li>
+                <li>Tous les endpoints API (auth, products, cart, wishlist, orders, admin, newsletter)</li>
+              </ul>
+              <div class="code-block mt-2" role="region" aria-label="Instructions d'utilisation du fichier test.php">
+                <pre style="font-size: 1rem;">
+1. Placer <span style="color: var(--gold); font-weight: bold;">test.php</span>  à la racine de chrono-prestige/
+2. Ouvrir : http://localhost:90/chrono-prestige/test.php
+3. Tout vert = application fonctionnelle ✓
+<span class="code-comment">⚠ Supprimer <span style="color: var(--gold); font-weight: bold;">test.php</span> AVANT la mise en production !</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 8 — IDENTIFIANTS
+    ════════════════════════════════ -->
+    <section id="identifiants" class="section-luxury section-dark" role="region" aria-labelledby="creds-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-4">
+              <p class="section-eyebrow reveal">Comptes de démonstration</p>
+              <h2 id="creds-title" class="section-title reveal">Identifiants <span class="text-gold">de test</span></h2>
+              <div class="gold-divider reveal"></div>
+            </div>
+
+            <div class="alert-luxury reveal mb-4" role="note">
+              <strong>⚠ Attention :</strong> <br> Ces identifiants sont fournis à titre pédagogique pour tester l'application. <br> Ne les utilisez jamais en production. <br> Modifiez le mot de passe administrateur dès le déploiement sur un serveur public.
+            </div>
+
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="creds-card reveal">
+                  <p class="label-caps mb-3" style="font-size:1rem;">Compte membre 1</p>
+                  <div class="creds-row">
+                    <span class="creds-label">Email</span>
+                    <code class="creds-value">ljc832016@gmail.com</code>
+                  </div>
+                  <div class="creds-row">
+                    <span class="creds-label">Mot de passe</span>
+                    <code class="creds-value">Pythondu83@+</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="creds-card reveal reveal-delay-1">
+                  <p class="label-caps mb-3" style="font-size:1rem;">Compte membre 2</p>
+                  <div class="creds-row">
+                    <span class="creds-label">Email</span>
+                    <code class="creds-value">catherine.lugo@gmail.com</code>
+                  </div>
+                  <div class="creds-row">
+                    <span class="creds-label">Mot de passe</span>
+                    <code class="creds-value">CatherineLdu83@+</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="creds-card reveal" style="border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.04);">
+                  <p class="label-caps mb-3" style="font-size:1rem; color:var(--gold);">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" style="margin-right:0.4rem;"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+                    Compte Administrateur
+                  </p>
+                  <div class="creds-row">
+                    <span class="creds-label">Email</span>
+                    <code class="creds-value">admin@chronoprestige.fr</code>
+                  </div>
+                  <div class="creds-row">
+                    <span class="creds-label">Mot de passe</span>
+                    <code class="creds-value">Admin1892!</code>
+                  </div>
+                  <div class="creds-row">
+                    <span class="creds-label">URL Admin</span>
+                    <code class="creds-value">?admin ou ?section=admin</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 9 — RESSOURCES PÉDAGOGIQUES
+    ════════════════════════════════ -->
+    <section id="ressources" class="section-luxury section-alt" role="region" aria-labelledby="res-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">Vos outils de travail</p>
+          <h2 id="res-title" class="section-title reveal">Ressources <span class="text-gold">pédagogiques</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal" style="font-size: 1.5rem;">Documentation officielle, tutoriels et outils — classés par technologie</p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-lg-6">
+            <!-- Environnement -->
+            <div class="resource-group reveal">
+              <div class="resource-group-header">
+                <span aria-hidden="true">🖥</span>
+                <h3>Environnement local</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://www.apachefriends.org/fr/index.html" target="_blank" rel="noopener noreferrer" aria-label="XAMPP — serveur local Apache, PHP, MySQL (nouvelle fenêtre)">XAMPP</a><span class="resource-desc">— Serveur local Apache + PHP + MySQL (Windows/macOS/Linux)</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.wampserver.com" target="_blank" rel="noopener noreferrer" aria-label="WampServer — serveur local Windows (nouvelle fenêtre)">WampServer</a><span class="resource-desc">— Alternative Windows</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.phpmyadmin.net" target="_blank" rel="noopener noreferrer" aria-label="phpMyAdmin — interface administration MySQL (nouvelle fenêtre)">phpMyAdmin</a><span class="resource-desc">— Interface d'administration MySQL</span></li>
+                <li role="listitem"><a class="resource-link" href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer" aria-label="Visual Studio Code — éditeur de code (nouvelle fenêtre)">Visual Studio Code</a><span class="resource-desc">— Éditeur de code recommandé</span></li>
+              </ul>
+            </div>
+
+            <!-- PHP -->
+            <div class="resource-group reveal mt-4">
+              <div class="resource-group-header">
+                <span aria-hidden="true">🐘</span>
+                <h3>PHP 8.3</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://www.php.net/manual/fr/" target="_blank" rel="noopener noreferrer" aria-label="PHP.net — documentation officielle PHP en français (nouvelle fenêtre)">PHP.net — Documentation officielle</a><span class="resource-desc">— La référence, en français</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.w3schools.com/php/" target="_blank" rel="noopener noreferrer" aria-label="W3Schools PHP — tutoriels et exemples (nouvelle fenêtre)">W3Schools PHP</a><span class="resource-desc">— Tutoriels interactifs</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.php.net/manual/fr/book.pdo.php" target="_blank" rel="noopener noreferrer" aria-label="PDO — PHP Data Objects documentation (nouvelle fenêtre)">PDO — PHP Data Objects</a><span class="resource-desc">— Connexion sécurisée à MySQL</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.php.net/manual/fr/function.password-hash.php" target="_blank" rel="noopener noreferrer" aria-label="password_hash — documentation PHP (nouvelle fenêtre)">password_hash()</a><span class="resource-desc">— Hachage sécurisé bcrypt</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.php.net/manual/fr/ref.session.php" target="_blank" rel="noopener noreferrer" aria-label="Sessions PHP — documentation (nouvelle fenêtre)">Sessions PHP</a><span class="resource-desc">— Gestion des sessions utilisateur</span></li>
+              </ul>
+            </div>
+
+            <!-- MySQL -->
+            <div class="resource-group reveal mt-4">
+              <div class="resource-group-header">
+                <span aria-hidden="true">🗃</span>
+                <h3>MySQL / SQL</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer" aria-label="MySQL — documentation officielle (nouvelle fenêtre)">MySQL Documentation officielle</a><span class="resource-desc">— Référence complète</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.w3schools.com/mysql/" target="_blank" rel="noopener noreferrer" aria-label="W3Schools MySQL — tutoriels SQL (nouvelle fenêtre)">W3Schools MySQL</a><span class="resource-desc">— SQL de A à Z</span></li>
+                <li role="listitem"><a class="resource-link" href="https://sql.sh" target="_blank" rel="noopener noreferrer" aria-label="SQL.sh — cours SQL en français (nouvelle fenêtre)">SQL.sh</a><span class="resource-desc">— Cours SQL complet en français</span></li>
+                <li role="listitem"><a class="resource-link" href="https://www.mysqltutorial.org" target="_blank" rel="noopener noreferrer" aria-label="MySQL Tutorial — tutoriels avancés (nouvelle fenêtre)">MySQL Tutorial</a><span class="resource-desc">— JOIN, clés étrangères, contraintes</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- HTML & CSS -->
+            <div class="resource-group reveal">
+              <div class="resource-group-header">
+                <span aria-hidden="true">🎨</span>
+                <h3>HTML5 / CSS3 / Bootstrap</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://developer.mozilla.org/fr/docs/Web/HTML" target="_blank" rel="noopener noreferrer" aria-label="MDN HTML — référence HTML5 (nouvelle fenêtre)">MDN — HTML5</a><span class="resource-desc">— Référence et bonnes pratiques</span></li>
+                <li role="listitem"><a class="resource-link" href="https://developer.mozilla.org/fr/docs/Web/CSS" target="_blank" rel="noopener noreferrer" aria-label="MDN CSS — référence CSS3 (nouvelle fenêtre)">MDN — CSS3</a><span class="resource-desc">— Flexbox, Grid, animations</span></li>
+                <li role="listitem"><a class="resource-link" href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener noreferrer" aria-label="Bootstrap 5.3 — documentation officielle (nouvelle fenêtre)">Bootstrap 5.3 — Documentation</a><span class="resource-desc">— Composants, grille, utilitaires</span></li>
+                <li role="listitem"><a class="resource-link" href="https://css-tricks.com" target="_blank" rel="noopener noreferrer" aria-label="CSS-Tricks — astuces et techniques CSS (nouvelle fenêtre)">CSS-Tricks</a><span class="resource-desc">— Techniques CSS avancées</span></li>
+              </ul>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="resource-group reveal mt-4">
+              <div class="resource-group-header">
+                <span aria-hidden="true">⚡</span>
+                <h3>JavaScript</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://developer.mozilla.org/fr/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" aria-label="MDN JavaScript — référence complète (nouvelle fenêtre)">MDN — JavaScript</a><span class="resource-desc">— La référence absolue</span></li>
+                <li role="listitem"><a class="resource-link" href="https://javascript.info" target="_blank" rel="noopener noreferrer" aria-label="JavaScript.info — cours complet JS moderne (nouvelle fenêtre)">JavaScript.info</a><span class="resource-desc">— Cours moderne de A à Z</span></li>
+                <li role="listitem"><a class="resource-link" href="https://developer.mozilla.org/fr/docs/Web/API/Fetch_API" target="_blank" rel="noopener noreferrer" aria-label="Fetch API — requêtes HTTP JavaScript (nouvelle fenêtre)">Fetch API</a><span class="resource-desc">— Requêtes AJAX modernes</span></li>
+                <li role="listitem"><a class="resource-link" href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Statements/async_function" target="_blank" rel="noopener noreferrer" aria-label="async/await — programmation asynchrone JavaScript (nouvelle fenêtre)">async / await</a><span class="resource-desc">— Programmation asynchrone</span></li>
+              </ul>
+            </div>
+
+            <!-- Git & Sécurité -->
+            <div class="resource-group reveal mt-4">
+              <div class="resource-group-header">
+                <span aria-hidden="true">🔒</span>
+                <h3>Git, Sécurité &amp; Accessibilité</h3>
+              </div>
+              <ul class="resource-list" role="list">
+                <li role="listitem"><a class="resource-link" href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer" aria-label="Git — documentation officielle (nouvelle fenêtre)">Git — Documentation officielle</a><span class="resource-desc">— Versioning indispensable</span></li>
+                <li role="listitem"><a class="resource-link" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub — hébergement de dépôts Git (nouvelle fenêtre)">GitHub</a><span class="resource-desc">— Hébergement de dépôts</span></li>
+                <li role="listitem"><a class="resource-link" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" aria-label="OWASP Top 10 — vulnérabilités web les plus critiques (nouvelle fenêtre)">OWASP Top 10</a><span class="resource-desc">— Les 10 failles web critiques</span></li>
+                <li role="listitem"><a class="resource-link" href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer" aria-label="WebAIM Contrast Checker — vérificateur de contraste couleur (nouvelle fenêtre)">WebAIM Contrast Checker</a><span class="resource-desc">— Vérificateur de contraste WCAG</span></li>
+                <li role="listitem"><a class="resource-link" href="https://developer.chrome.com/docs/lighthouse/overview/" target="_blank" rel="noopener noreferrer" aria-label="Google Lighthouse — outil d'audit web (nouvelle fenêtre)">Google Lighthouse</a><span class="resource-desc">— Audit Performance / SEO / Accessibilité</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 10 — CRITÈRES CCP2
+    ════════════════════════════════ -->
+    <section id="evaluation" class="section-luxury" role="region" aria-labelledby="eval-title">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="section-eyebrow reveal">Titre Professionnel DWWM — Niveau 5</p>
+          <h2 id="eval-title" class="section-title reveal">Critères d'évaluation <span class="text-gold">CCP2</span></h2>
+          <div class="gold-divider reveal"></div>
+          <p class="section-subtitle reveal">Compétences couvertes par le projet Chrono Prestige</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+
+            <div class="ccp-group reveal">
+              <div class="ccp-header">
+                <span class="ccp-badge" aria-label="Activité 1">AC1</span>
+                <h3>Créer une base de données</h3>
+              </div>
+              <ul class="ccp-list" role="list">
+                <li role="listitem">Rédiger le schéma relationnel (MCD → MLD)</li>
+                <li role="listitem">Créer les tables avec les bons types de données</li>
+                <li role="listitem">Définir les clés primaires, étrangères et contraintes</li>
+                <li role="listitem">Configurer l'encodage UTF-8 et le moteur InnoDB</li>
+                <li role="listitem">Initialiser le catalogue avec des données de test (seed)</li>
+              </ul>
+            </div>
+
+            <div class="ccp-group reveal mt-3">
+              <div class="ccp-header">
+                <span class="ccp-badge" aria-label="Activité 2">AC2</span>
+                <h3>Développer les composants d'accès aux données</h3>
+              </div>
+              <ul class="ccp-list" role="list">
+                <li role="listitem">Créer un singleton PDO pour la connexion à MySQL</li>
+                <li role="listitem">Écrire des requêtes préparées (anti-injection SQL)</li>
+                <li role="listitem">Implémenter les modèles MVC (ProductModel, UserModel…)</li>
+                <li role="listitem">Gérer les transactions et les clés étrangères CASCADE</li>
+                <li role="listitem">Tester les accès aux données (CRUD complet)</li>
+              </ul>
+            </div>
+
+          </div>
+          <div class="col-lg-6">
+
+            <div class="ccp-group reveal">
+              <div class="ccp-header">
+                <span class="ccp-badge" aria-label="Activité 3">AC3</span>
+                <h3>Développer la partie back-end sécurisée</h3>
+              </div>
+              <ul class="ccp-list" role="list">
+                <li role="listitem">Développer une API REST en PHP avec réponses JSON</li>
+                <li role="listitem">Sécuriser l'authentification avec sessions PHP + bcrypt</li>
+                <li role="listitem">Implémenter le contrôle d'accès par rôle (visiteur/membre/admin)</li>
+                <li role="listitem">Gérer les erreurs et retourner les bons codes HTTP (200, 401, 403, 404)</li>
+                <li role="listitem">Sécuriser le serveur via <code>.htaccess</code> (Apache)</li>
+                <li role="listitem">Valider et assainir toutes les données reçues</li>
+              </ul>
+            </div>
+
+            <div class="ccp-group reveal mt-3">
+              <div class="ccp-header">
+                <span class="ccp-badge" aria-label="Activité 4">AC4</span>
+                <h3>Composants d'une application e-commerce</h3>
+              </div>
+              <ul class="ccp-list" role="list">
+                <li role="listitem">Catalogue produits avec filtres, tri et pagination</li>
+                <li role="listitem">Système de panier (anonyme + connecté, synchronisation)</li>
+                <li role="listitem">Module de commande avec gestion des stocks</li>
+                <li role="listitem">Programme de fidélité (points, niveaux, récompenses)</li>
+                <li role="listitem">Espace back-office administrateur complet</li>
+                <li role="listitem">Newsletter et gestion des membres</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Note CCP1 -->
+        <div class="alert-info-luxury reveal mt-4" role="note" style="font-size: 1.1rem;">
+          <strong>💡 Bon à savoir :</strong> <br> Ce projet couvre également les compétences <strong>CCP1</strong> (HTML5 sémantique, CSS3/Bootstrap responsive, JavaScript Fetch API, accessibilité WCAG). <br> Une seule réalisation pour démontrer l'ensemble du titre DWWM.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SECTION 11 — CONCLUSION
+    ════════════════════════════════ -->
+    <section id="conclusion" class="section-luxury section-alt" role="region" aria-labelledby="concl-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+
+            <p class="section-eyebrow reveal">Avant de commencer</p>
+            <h2 id="concl-title" class="section-title reveal">Vous avez tout ce qu'il<br><span class="text-gold">vous faut pour réussir</span></h2>
+            <div class="gold-divider reveal"></div>
+
+            <blockquote class="intro-quote reveal text-start">
+              « Un artisan qui maîtrise ses outils crée des chefs-d'œuvre. <br> Un développeur qui comprend ses technologies bâtit des applications qui durent. <br> Ce projet est votre atelier. »
+            </blockquote>
+
+            <div class="reveal text-start">
+              <p>Vous voilà en possession de toutes les informations nécessaires pour mener à bien le développement de <strong class="text-gold">Chrono Prestige</strong>. <br> Ce n'est pas un projet anodin : vous allez construire une application web full-stack professionnelle, de la base de données jusqu'à l'interface utilisateur, en passant par une API REST sécurisée.</p>
+
+              <p>Voici les principes qui vous guideront vers la réussite :</p>
+            </div>
+
+            <div class="row g-3 my-3">
+              <div class="col-md-4">
+                <div class="card-luxury reveal reveal-delay-1 text-center">
+                  <div class="card-icon mx-auto" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </div>
+                  <h3>Méthode</h3>
+                  <p>Commencez par la base de données. <br> Testez chaque table avant de passer au PHP. <br> Testez chaque endpoint avant de coder le front.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card-luxury reveal reveal-delay-2 text-center">
+                  <div class="card-icon mx-auto" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                  </div>
+                  <h3>Persévérance</h3>
+                  <p>Un message d'erreur n'est pas un échec, c'est une information. <br> Lisez les logs, consultez la documentation et recommencez.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card-luxury reveal reveal-delay-3 text-center">
+                  <div class="card-icon mx-auto" aria-hidden="true">
+                    <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                  <h3>Collaboration</h3>
+                  <p>Si vous travaillez en binôme, utilisez Git dès le premier jour. <br> Chaque fonctionnalité dans une branche, chaque étape validée par un commit.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal mt-4">
+              <p>Rappelez-vous que <strong class="text-ivory">tout développeur junior</strong> a construit son premier projet e-commerce <br> en cherchant dans la documentation. <br> C'est exactement ce que vous allez faire <br> — et c'est exactement comme cela que se forme un vrai développeur.</p>
+              <p style="font-family: var(--font-alt); font-size: 1.3rem; color: var(--pearl); font-style: italic;">Chaque ligne de code écrite de vos propres mains vaut mille lignes copiées-collées.</p>
+            </div>
+
+            <div class="mt-4 reveal">
+              <a href="#hero" class="btn-hero me-3" role="button" aria-label="Revenir au début de la page">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                Haut de page
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer id="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-md-4">
+          <p class="footer-brand">MODE&nbsp;<span>83</span></p>
+          <p class="footer-text mt-2">Centre de formation numérique<br>Draguignan — Var (83)<br>Provence-Alpes-Côte d'Azur</p>
+        </div>
+        <div class="col-md-4">
+          <p class="label-caps mb-2" style="font-size:1rem;">Formation</p>
+          <p class="footer-text">DWWM — Titre Professionnel<br>Niveau 5 (Bac+2)<br>CCP1 &amp; CCP2</p>
+        </div>
+        <div class="col-md-4">
+          <p class="label-caps mb-2" style="font-size:1rem;">Projet</p>
+          <p class="footer-text">Chrono Prestige<br>&#8776; 5 181 lignes · 15 fichiers · 7 tables<br>Architecture MVC · REST API</p>
+        </div>
+      </div>
+
+      <hr class="footer-divider my-4" aria-hidden="true">
+
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="footer-text mb-0" style="font-size:1rem;">
+             &copy; <time id="currentYear" datetime="">2025</time> MODE 83 — Document pédagogique. Tous droits réservés.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="footer-text mb-0" style="font-size:1rem;">
+            Cahier des charges — <span class="text-gold">Chrono Prestige</span> · DWWM CCP2
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════
+       BOUTON RETOUR HAUT — ASCENSEUR PREMIUM
+  ════════════════════════════════ -->
+  <button id="back-to-top"
+          aria-label="Retour en haut de page — effet ascenseur"
+          title="Retour en haut">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Bootstrap 5.3.0 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════
+       CHRONO PRESTIGE — CAHIER DES CHARGES
+       JavaScript Premium — 0 erreur console garantie
+    ═══════════════════════════════════════════════════════ */
+    // Active le mode strict de JavaScript pour éviter certaines erreurs et imposer des règles plus rigoureuses
+    'use strict';
+
+    // Commentaire visuel pour structurer le code : section dédiée aux références des éléments du DOM
+    /* ── Références DOM ── */
+
+    // Récupère l'élément HTML ayant l'id "main-header" (généralement l'en-tête de la page)
+    const header = document.getElementById('main-header');
+
+    // Récupère l'élément HTML représentant la barre de progression du scroll
+    const progressBar = document.getElementById('scroll-progress');
+
+    // Récupère le bouton "retour en haut de page"
+    const backToTop = document.getElementById('back-to-top');
+
+    // Sélectionne tous les liens de navigation ayant la classe "nav-link-luxury"
+    const navLinks = document.querySelectorAll('.nav-link-luxury');
+
+    // Sélectionne toutes les sections ayant un attribut id (utilisé souvent pour le scroll et le menu actif)
+    const sections = document.querySelectorAll('section[id]');
+
+    
+    
+    // Commentaire visuel pour structurer le code : section dédiée aux variables de gestion de l’ascenseur (scroll animé)
+    /* ── Variables ascenseur ── */
+
+    // Variable booléenne indiquant si l’animation de type "ascenseur" (scroll automatique) est en cours
+    let elevatorActive = false;
+
+    // Variable qui stockera le moment de départ de l’animation (timestamp)
+    let elevatorStart = null;
+
+    // Variable qui mémorise la position de départ du scroll (point de départ de l’animation)
+    let elevatorFrom = 0;
+
+    // Constante définissant la durée de l’animation en millisecondes (ici 700 ms)
+    const ELEVATOR_MS = 700;
+
+    /* ════════════════════════════════════════════════
+       PROGRESSION DE LECTURE (barre en haut)
+    ════════════════════════════════════════════════ */
+    function updateProgress() {
+      const scrollTop  = window.scrollY;
+      const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+      const pct        = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+      progressBar.style.width = pct + '%';
+      progressBar.setAttribute('aria-valuenow', Math.round(pct));
+    }
+
+    /* ════════════════════════════════════════════════
+       HEADER SCROLLED / BOUTON VISIBLE
+    ════════════════════════════════════════════════ */
+    function updateHeader() {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 60);
+      backToTop.classList.toggle('visible', y > 400);
+    }
+
+    /* ════════════════════════════════════════════════
+       NAVIGATION ACTIVE (Scrollspy manuel)
+    ════════════════════════════════════════════════ */
+    function updateNav() {
+      const scrollMid = window.scrollY + window.innerHeight / 3;
+      let currentId   = '';
+      sections.forEach(sec => {
+        if (sec.offsetTop <= scrollMid) currentId = sec.id;
+      });
+      navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        link.classList.toggle('active', href === '#' + currentId);
+        link.setAttribute('aria-current', href === '#' + currentId ? 'page' : 'false');
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       SON DÉPART — Moteur mécanique + vrombissement
+    ════════════════════════════════════════════════ */
+    function playDepartureSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+        /* Clic mécanique — bruit blanc filtré */
+        const bufSize  = ctx.sampleRate * 0.06;
+        const buffer   = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data     = buffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+        }
+        const noise       = ctx.createBufferSource();
+        noise.buffer      = buffer;
+        const noiseFilt   = ctx.createBiquadFilter();
+        noiseFilt.type    = 'lowpass';
+        noiseFilt.frequency.value = 180;
+        const noiseGain   = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.55, ctx.currentTime);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+        noise.connect(noiseFilt);
+        noiseFilt.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(ctx.currentTime);
+        noise.stop(ctx.currentTime + 0.1);
+
+        /* Moteur vrombissant — montée en fréquence */
+        const osc       = ctx.createOscillator();
+        osc.type        = 'sawtooth';
+        const oscFilt   = ctx.createBiquadFilter();
+        oscFilt.type    = 'lowpass';
+        oscFilt.frequency.value = 140;
+        const oscGain   = ctx.createGain();
+        osc.frequency.setValueAtTime(38, ctx.currentTime + 0.05);
+        osc.frequency.linearRampToValueAtTime(62, ctx.currentTime + 0.75);
+        oscGain.gain.setValueAtTime(0, ctx.currentTime);
+        oscGain.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 0.12);
+        oscGain.gain.linearRampToValueAtTime(0.07, ctx.currentTime + 0.55);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.85);
+        osc.connect(oscFilt);
+        oscFilt.connect(oscGain);
+        oscGain.connect(ctx.destination);
+        osc.start(ctx.currentTime + 0.05);
+        osc.stop(ctx.currentTime + 0.9);
+
+        ctx.resume();
+      } catch (_) { /* Silencieux si AudioContext non disponible */ }
+    }
+
+    /* ════════════════════════════════════════════════
+       SON ARRIVÉE — Double ding d'ascenseur de luxe
+       (uniquement quand scrollY === 0)
+    ════════════════════════════════════════════════ */
+    function playArrivalSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const t   = ctx.currentTime;
+
+        /* Premier ding — note principale C6 (1047 Hz) */
+        const o1 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        o1.type  = 'sine';
+        o1.frequency.value = 1047;
+        g1.gain.setValueAtTime(0.45, t);
+        g1.gain.exponentialRampToValueAtTime(0.001, t + 1.6);
+        o1.connect(g1); g1.connect(ctx.destination);
+        o1.start(t); o1.stop(t + 1.6);
+
+        /* Harmonique E6 (1319 Hz) */
+        const o2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        o2.type  = 'sine';
+        o2.frequency.value = 1319;
+        g2.gain.setValueAtTime(0.2, t);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+        o2.connect(g2); g2.connect(ctx.destination);
+        o2.start(t); o2.stop(t + 1.1);
+
+        /* Second ding (E6) après 340ms — signe luxe */
+        const o3 = ctx.createOscillator();
+        const g3 = ctx.createGain();
+        o3.type  = 'sine';
+        o3.frequency.value = 1319;
+        g3.gain.setValueAtTime(0, t + 0.34);
+        g3.gain.setValueAtTime(0.38, t + 0.35);
+        g3.gain.exponentialRampToValueAtTime(0.001, t + 1.7);
+        o3.connect(g3); g3.connect(ctx.destination);
+        o3.start(t + 0.34); o3.stop(t + 1.8);
+
+        ctx.resume();
+
+        /* Animation arrivée sur le bouton */
+        backToTop.classList.remove('ascending');
+        backToTop.classList.add('arrived');
+        setTimeout(() => backToTop.classList.remove('arrived'), 900);
+      } catch (_) { /* Silencieux si AudioContext non disponible */ }
+    }
+
+    /* ════════════════════════════════════════════════
+       ANIMATION ASCENSEUR (easing ease-out cubic)
+    ════════════════════════════════════════════════ */
+    function elevatorStep(timestamp) {
+      if (!elevatorActive) return;
+
+      const elapsed  = timestamp - elevatorStart;
+      const progress = Math.min(elapsed / ELEVATOR_MS, 1);
+      /* Ease-out cubic : décélération progressive comme un ascenseur */
+      const eased    = 1 - Math.pow(1 - progress, 3);
+      const pos      = Math.round(elevatorFrom * (1 - eased));
+
+      window.scrollTo(0, pos);
+
+      if (progress < 1) {
+        requestAnimationFrame(elevatorStep);
+      } else {
+        window.scrollTo(0, 0);
+        elevatorActive = false;
+        backToTop.classList.remove('ascending');
+        /* Le son n'est émis QUE quand la page est tout en haut */
+        playArrivalSound();
+      }
+    }
+
+    function launchElevator() {
+      if (elevatorActive) return;
+      elevatorFrom   = window.scrollY;
+      if (elevatorFrom < 5) return; /* déjà en haut */
+      elevatorActive = true;
+      elevatorStart  = null;
+
+      playDepartureSound();
+      backToTop.classList.add('ascending');
+
+      requestAnimationFrame(ts => {
+        elevatorStart = ts;
+        requestAnimationFrame(elevatorStep);
+      });
+    }
+
+    /* ════════════════════════════════════════════════
+       SCROLL REVEAL (IntersectionObserver)
+    ════════════════════════════════════════════════ */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); /* Une seule fois */
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ════════════════════════════════════════════════
+       GESTIONNAIRE DE SCROLL (unique — performance)
+    ════════════════════════════════════════════════ */
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateProgress();
+          updateHeader();
+          updateNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    /* ════════════════════════════════════════════════
+       BOUTON RETOUR HAUT
+    ════════════════════════════════════════════════ */
+    backToTop.addEventListener('click', launchElevator);
+    backToTop.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        launchElevator();
+      }
+    });
+
+    /* Si l'utilisateur scroll manuellement pendant l'ascension → annuler */
+    window.addEventListener('wheel',     () => { elevatorActive = false; backToTop.classList.remove('ascending'); }, { passive: true });
+    window.addEventListener('touchmove', () => { elevatorActive = false; backToTop.classList.remove('ascending'); }, { passive: true });
+
+    /* ════════════════════════════════════════════════
+       SMOOTH SCROLL POUR LES LIENS D'ANCRE
+       (complément à scroll-behavior: smooth)
+    ════════════════════════════════════════════════ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        /* Fermer le menu mobile Bootstrap si ouvert */
+        const collapse = document.querySelector('#navMain.show');
+        if (collapse) {
+          const bsCollapse = bootstrap.Collapse.getOrCreateInstance(collapse);
+          bsCollapse.hide();
+        }
+      });
+    });
+
+    /* ════════════════════════════════════════════════
+       INITIALISATION
+    ════════════════════════════════════════════════ */
+    updateProgress();
+    updateHeader();
+    updateNav();
+
+  </script>
+
+  <!-- Script JavaScript -->
+  <script>
+    // Récupère l'élément <time>
+    const yearElement = document.getElementById("currentYear");
+
+    // Crée une nouvelle date (date actuelle)
+    const currentDate = new Date();
+
+    // Récupère l'année en cours (format YYYY)
+    const currentYear = currentDate.getFullYear();
+
+    // Insère l'année dans le contenu du <time>
+    yearElement.textContent = currentYear;
+
+    // Met à jour l'attribut datetime (bon pour le SEO et l'accessibilité)
+    yearElement.setAttribute("datetime", currentYear);
+  </script>
+</body>
+</html>
